@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Расы — ASTRA ORIGINS</title>
+<meta name="description" content="Каталог 22 рас ASTRA ORIGINS: описания, способности, здоровье, сложность, преимущества и ограничения каждого происхождения, рулетка и сравнение рас.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="page-races">
+<canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-aurora" aria-hidden="true"></div>
+
+<header class="header">
+ <div class="container nav">
+  <a class="brand" href="index.html">
+   <img src="assets/logo.png" alt="Логотип ASTRA ORIGINS"><span><div class="brand-name">ASTRA ORIGINS</div><div class="brand-sub">Второй сезон</div></span>
+  </a>
+  <nav class="nav-links">
+   <a href="index.html">Главная</a>
+   <a class="active" href="races.html">Расы</a>
+   <a href="guides.html">Гайды</a>
+   <a href="quiz.html">Тест</a>
+   <a href="social.html">Сообщества</a>
+   <a href="join.html">Как попасть</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="perf-btn" id="perfToggle" type="button" aria-pressed="false" aria-label="Убрать эффекты фона" title="Убрать эффекты фона">✨</button>
+   <a class="btn nav-cta" href="https://t.me/astraorigin_bot" target="_blank" rel="noopener">ЗАЯВКА ↗</a>
+   <button class="menu-btn" type="button" aria-label="Открыть меню">☰</button>
+  </div>
+ </div>
+</header>
+
+<main class="rc-main">
+<section class="rc-hero">
+ <div class="container rc-hero-inner reveal">
+  <div class="rc-hero-copy">
+   <div class="eyebrow">КАТАЛОГ · 22 РАСЫ</div>
+   <h1>КАТАЛОГ <span class="gradient">РАС</span></h1>
+   <p>Все 22 расы второго сезона: здоровье, рост, сложность, активные навыки и слабые стороны. Листай стрелками или пользуйся поиском.</p>
+   <div class="rc-hero-actions">
+    <a class="btn" href="quiz.html"><span aria-hidden="true">✧</span> КАКАЯ ТЫ РАСА? — ПРОЙТИ ТЕСТ</a>
+    <a class="btn btn-outline" href="guides.html"><span aria-hidden="true">◈</span> ГАЙДЫ ПО АЛТАРЯМ</a>
+   </div>
+  </div>
+  <div class="rc-hero-stats">
+   <div class="rc-stat"><b>22</b><span>расы</span></div>
+   <div class="rc-stat"><b>9</b><span>Origins</span></div>
+   <div class="rc-stat"><b>13</b><span>авторских</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="rc-section">
+ <div class="container">
+  <div class="rc-layout reveal">
+   <div class="rc-stage" id="raceStage">
+    <div class="rc-ghost" id="rcGhost" aria-hidden="true"></div>
+    <div class="rc-stage-top">
+     <div class="rc-cat" id="rcCategory">CLASSIC ORIGINS</div>
+     <div class="rc-index" id="rcIndex">01 / 22</div>
+    </div>
+    <div class="rc-roll-badge" id="rcRollBadge" aria-live="polite" hidden></div>
+    <div class="rc-roll-fx" id="rcRollFx" aria-hidden="true"></div>
+    <div class="rc-nav">
+     <button class="rc-arrow" id="rcPrev" aria-label="Предыдущая раса">‹</button>
+     <div class="rc-dots" id="rcDots"></div>
+     <button class="rc-arrow" id="rcNext" aria-label="Следующая раса">›</button>
+    </div>
+   </div>
+
+   <aside class="rc-panel" id="rcPanel" aria-live="polite"></aside>
+  </div>
+
+  <div class="rc-tools reveal">
+   <div class="rc-search-wrap">
+    <span class="rc-search-ico">⌕</span>
+    <input id="raceSearch" class="search" type="search" autocomplete="off" placeholder="Поиск расы, способности или особенности...">
+   </div>
+   <div class="rc-filters">
+    <button class="filter active" data-filter="all">ВСЕ РАСЫ</button>
+    <button class="filter" data-filter="classic">ORIGINS</button>
+    <button class="filter" data-filter="custom">АВТОРСКИЕ</button>
+   </div>
+  </div>
+
+  <div class="rc-quick reveal">
+   <button class="rc-quick-btn is-roulette" id="rcRoulette" type="button">
+    <span class="rc-quick-ico" aria-hidden="true">⚄</span>
+    <span class="rc-quick-txt"><b>РУЛЕТКА РАС</b><i>Барабан сам выберет случайную расу</i></span>
+    <span class="rc-quick-go" id="rcRouletteGo" aria-hidden="true">КРУТИТЬ →</span>
+   </button>
+   <button class="rc-quick-btn" id="rcCompareJump" type="button">
+    <span class="rc-quick-ico" aria-hidden="true">⚖</span>
+    <span class="rc-quick-txt"><b>СРАВНИТЬ РАСЫ</b><i>Две расы рядом и радар статов</i></span>
+    <span class="rc-quick-go" aria-hidden="true">К СРАВНЕНИЮ →</span>
+   </button>
+   <a class="rc-quick-btn" href="quiz.html">
+    <span class="rc-quick-ico" aria-hidden="true">✧</span>
+    <span class="rc-quick-txt"><b>КАКАЯ ТЫ РАСА?</b><i>Тест из 10 вопросов под твой стиль</i></span>
+    <span class="rc-quick-go" aria-hidden="true">ПРОЙТИ →</span>
+   </a>
+  </div>
+
+  <div class="rc-carousel reveal">
+   <button class="rc-car-btn rc-car-prev" id="rcCarPrev" aria-label="Прокрутить карусель влево">‹</button>
+   <div class="rc-rail" id="raceRail" role="listbox" aria-label="Карусель рас"></div>
+   <button class="rc-car-btn rc-car-next" id="rcCarNext" aria-label="Прокрутить карусель вправо">›</button>
+  </div>
+  <div class="rc-empty" id="rcEmpty" hidden>
+   <b>НИЧЕГО НЕ НАЙДЕНО</b>
+   <span>Попробуй изменить поисковый запрос или выбрать другой фильтр.</span>
+   <button class="btn btn-outline rc-empty-btn" id="rcEmptyReset" type="button">СБРОСИТЬ ФИЛЬТРЫ</button>
+  </div>
+
+  <p class="rc-note">Примечание: способности, здоровье и ограничения приведены по актуальному описанию сервера; на сервере часть классических происхождений усилена — такие расы отмечены бейджем «Усилена на сервере». Точные параметры могут зависеть от версии сборки Minecraft 26.2.</p>
+ </div>
+</section>
+
+<section class="cmp-section" id="compare">
+ <div class="container">
+  <div class="cmp-head reveal">
+   <div class="cmp-head-copy">
+    <div class="eyebrow">СРАВНЕНИЕ</div>
+    <h2 class="section-title">СРАВНЕНИЕ <span class="gradient">РАС</span></h2>
+    <p class="section-desc">Выбери две расы и сравни их по шести параметрам, сложности, плюсам и минусам.</p>
+   </div>
+   <div class="cmp-head-actions">
+    <button class="cmp-action" id="cmpRandom" type="button">⚄ СЛУЧАЙНАЯ ПАРА</button>
+    <button class="cmp-action" id="cmpSwap" type="button">⇄ ПОМЕНЯТЬ МЕСТАМИ</button>
+   </div>
+  </div>
+
+  <div class="cmp-shell reveal" id="cmpApp">
+   <div class="cmp-pickers">
+    <label class="cmp-pick">
+     <span class="cmp-pick-label">РАСА A</span>
+     <select class="cmp-select" id="cmpSelectA" aria-label="Первая раса"></select>
+    </label>
+    <div class="cmp-vs" aria-hidden="true">VS</div>
+    <label class="cmp-pick">
+     <span class="cmp-pick-label">РАСА B</span>
+     <select class="cmp-select" id="cmpSelectB" aria-label="Вторая раса"></select>
+    </label>
+   </div>
+
+   <div class="cmp-arena">
+    <article class="cmp-card" data-side="a">
+     <div class="rc-stage cmp-stage" id="cmpStageA">
+      <div class="rc-ghost cmp-ghost" id="cmpGhostA" aria-hidden="true"></div>
+      <div class="cmp-flag">A</div>
+     </div>
+     <div class="cmp-body" id="cmpBodyA"></div>
+     <div class="cmp-lists" id="cmpListsA"></div>
+    </article>
+
+    <article class="cmp-card" data-side="b">
+     <div class="rc-stage cmp-stage" id="cmpStageB">
+      <div class="rc-ghost cmp-ghost" id="cmpGhostB" aria-hidden="true"></div>
+      <div class="cmp-flag">B</div>
+     </div>
+     <div class="cmp-body" id="cmpBodyB"></div>
+     <div class="cmp-lists" id="cmpListsB"></div>
+    </article>
+   </div>
+
+   <div class="cmp-data">
+    <div class="cmp-box">
+     <div class="cmp-box-title"><span>ХАРАКТЕРИСТИКИ</span><i>оценки по шкале 1–5</i></div>
+     <div class="cmp-bars" id="cmpBars"></div>
+    </div>
+    <div class="cmp-box">
+     <div class="cmp-box-title"><span>РАДАР ПРОФИЛЯ</span><i>шесть ключевых осей</i></div>
+     <div class="cmp-radar-box"><canvas id="cmpRadar" class="cmp-radar" role="img" aria-label="Радар характеристик двух рас"></canvas></div>
+     <div class="cmp-legend">
+      <span class="cmp-legend-item is-a"><i></i><b id="cmpLegendA">—</b></span>
+      <span class="cmp-legend-item is-b"><i></i><b id="cmpLegendB">—</b></span>
+     </div>
+    </div>
+   </div>
+
+   <div class="cmp-verdict" id="cmpVerdict"></div>
+   <p class="cmp-note">Оценки 1–5 — редакционная шкала для сравнения игрового стиля, а не точные боевые параметры сборки. «Сложность» показывает, насколько раса требовательна к опыту игрока: меньше — проще.</p>
+  </div>
+ </div>
+</section>
+
+<section class="rc-cta-section">
+ <div class="container">
+  <div class="rc-cta reveal">
+   <div>
+    <div class="eyebrow">ГОТОВ ЗАХОДИТЬ?</div>
+    <h2>Выбрал расу?</h2>
+    <p>Заполни короткую заявку в Telegram-боте, и мы добавим тебя на сервер.</p>
+   </div>
+   <div class="rc-cta-btns">
+    <a class="btn" href="https://t.me/astraorigin_bot" target="_blank" rel="noopener">ПОДАТЬ ЗАЯВКУ ↗</a>
+    <a class="btn btn-outline" href="join.html">КАК ПОПАСТЬ</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="container footer-inner">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><div class="brand-name">ASTRA ORIGINS</div><div class="brand-sub">Второй сезон</div></span></a>
+  <p>© ASTRA ORIGINS · MINECRAFT 26.2</p>
+  <div class="footer-links"><a href="guides.html">Гайды</a><a href="quiz.html">Тест</a><a href="social.html">Сообщества</a><a href="join.html">Заявка</a></div>
+ </div>
+</footer>
+
+<script src="assets/js/races-data.js"></script>
+<script src="script.js?v=8"></script>
+</body>
+</html>

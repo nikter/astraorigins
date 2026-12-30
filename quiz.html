@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Какая ты раса? — тест — ASTRA ORIGINS</title>
+<meta name="description" content="Пройди тест из 10 вопросов о стиле игры и узнай, какая из 22 рас ASTRA ORIGINS подходит тебе больше всего. ТОП-3 совпадений, причина выбора, способности и результат, которым можно поделиться.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="page-quiz">
+<canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-aurora" aria-hidden="true"></div>
+
+<header class="header">
+ <div class="container nav">
+  <a class="brand" href="index.html">
+   <img src="assets/logo.png" alt="Логотип ASTRA ORIGINS"><span><div class="brand-name">ASTRA ORIGINS</div><div class="brand-sub">Второй сезон</div></span>
+  </a>
+  <nav class="nav-links">
+   <a href="index.html">Главная</a>
+   <a href="races.html">Расы</a>
+   <a href="guides.html">Гайды</a>
+   <a class="active" href="quiz.html">Тест</a>
+   <a href="social.html">Сообщества</a>
+   <a href="join.html">Как попасть</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="perf-btn" id="perfToggle" type="button" aria-pressed="false" aria-label="Убрать эффекты фона" title="Убрать эффекты фона">✨</button>
+   <a class="btn nav-cta" href="https://t.me/astraorigin_bot" target="_blank" rel="noopener">ЗАЯВКА ↗</a>
+   <button class="menu-btn" type="button" aria-label="Открыть меню">☰</button>
+  </div>
+ </div>
+</header>
+
+<main class="qz-main">
+<section class="qz-hero">
+ <div class="container qz-hero-inner reveal">
+  <div class="eyebrow">ТЕСТ · 10 ВОПРОСОВ</div>
+  <h1>КАКАЯ ТЫ <span class="gradient">РАСА?</span></h1>
+  <p>Ответь на 10 вопросов о том, как ты выживаешь, строишь и дерёшься. Покажем ТОП-3 подходящих рас и ссылку, которой можно поделиться.</p>
+ </div>
+</section>
+
+<section class="qz-section">
+ <div class="container">
+  <div class="qz-shell reveal" id="quizApp">
+
+   <div class="qz-panel qz-intro" id="qzIntro">
+    <div class="qz-orb" aria-hidden="true"><span>?</span></div>
+    <h2 class="qz-intro-title">ПОДБЕРЁМ ТЕБЕ <span class="gradient">РАСУ</span></h2>
+    <p class="qz-intro-desc">10 вопросов про твой стиль игры. Сопоставим ответы с тегами всех 22 рас и покажем три лучших варианта.</p>
+    <div class="qz-facts">
+     <div class="qz-fact"><b>10</b><span>вопросов</span></div>
+     <div class="qz-fact"><b>~2</b><span>минуты</span></div>
+     <div class="qz-fact"><b>22</b><span>расы</span></div>
+    </div>
+    <button class="btn qz-start" id="qzStart" type="button">НАЧАТЬ ТЕСТ →</button>
+   </div>
+
+   <div class="qz-panel qz-play" id="qzPlay" hidden>
+    <div class="qz-top">
+     <div class="qz-step" id="qzStep">ВОПРОС 1 / 10</div>
+     <div class="qz-pct" id="qzPct">10%</div>
+    </div>
+    <div class="qz-progress" id="qzProgress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" aria-label="Прогресс теста"><i id="qzBar"></i></div>
+    <div class="qz-qwrap" id="qzQWrap">
+     <h2 class="qz-question" id="qzQuestion" tabindex="-1"></h2>
+     <div class="qz-options" id="qzOptions" role="group" aria-labelledby="qzQuestion"></div>
+    </div>
+    <div class="qz-foot">
+     <button class="filter qz-back" id="qzBack" type="button">← НАЗАД</button>
+     <button class="filter qz-tointro" id="qzToIntro" type="button">СНАЧАЛА</button>
+    </div>
+   </div>
+
+   <div class="qz-loading" id="qzLoading" hidden aria-live="polite">
+    <div class="qz-loading-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <b>СЧИТАЕМ СОВПАДЕНИЯ…</b>
+    <span>Подбираем расу под твои ответы</span>
+   </div>
+
+   <div class="qz-result" id="qzResult" hidden>
+    <div class="rc-stage qz-stage" id="qzStage">
+     <div class="rc-ghost" id="qzGhost" aria-hidden="true"></div>
+     <div class="rc-stage-top">
+      <div class="rc-cat" id="qzCat">ТВОЙ РЕЗУЛЬТАТ</div>
+      <div class="rc-index" id="qzIdx">СОВПАДЕНИЕ 00%</div>
+     </div>
+    </div>
+
+    <div class="qz-res-info" id="qzResInfo">
+     <div class="qz-res-head">
+      <div class="rc-badges" id="qzBadges"></div>
+      <div class="qz-match" id="qzMatch"><b id="qzMatchVal">0%</b><span>совпадение</span></div>
+     </div>
+     <h2 class="qz-res-name" id="qzName" tabindex="-1"></h2>
+     <div class="rc-role" id="qzRole"></div>
+     <p class="qz-res-desc" id="qzDesc"></p>
+     <div class="qz-reasons" id="qzReasons" hidden></div>
+     <div class="rc-tags" id="qzTags"></div>
+     <div class="rc-facts is-quiz" id="qzFacts"></div>
+     <div class="qz-stats" id="qzStats"></div>
+     <div class="qz-dif" id="qzDif"></div>
+     <div class="qz-abilities" id="qzAbilities"></div>
+     <div class="rc-lists qz-lists" id="qzLists"></div>
+     <div class="qz-more" id="qzMore" hidden>
+      <span class="qz-more-label">ТОП-3 ПО ТВОИМ ОТВЕТАМ:</span>
+      <div class="qz-more-list" id="qzMoreList"></div>
+     </div>
+     <div class="qz-guide" id="qzGuide" hidden></div>
+     <div class="qz-cta">
+      <a class="btn" id="qzAll" href="races.html">СМОТРЕТЬ ВСЕ РАСЫ →</a>
+      <a class="btn btn-outline" id="qzShare" href="https://t.me/share/url" target="_blank" rel="noopener">ПОДЕЛИТЬСЯ В TELEGRAM ↗</a>
+      <button class="btn btn-outline" id="qzCopy" type="button">СКОПИРОВАТЬ ССЫЛКУ</button>
+      <button class="btn btn-outline" id="qzRetake" type="button">ПРОЙТИ ЗАНОВО</button>
+     </div>
+    </div>
+   </div>
+
+  </div>
+  <p class="qz-note">Тест — развлекательный инструмент: он сопоставляет твои ответы с тегами и способностями всех 22 рас, показывает ТОП-3 совпадений и не заменяет точные способности расы в игре.</p>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="container footer-inner">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><div class="brand-name">ASTRA ORIGINS</div><div class="brand-sub">Второй сезон</div></span></a>
+  <p>© ASTRA ORIGINS · MINECRAFT 26.2</p>
+  <div class="footer-links"><a href="races.html">Расы</a><a href="guides.html">Гайды</a><a href="social.html">Сообщества</a><a href="join.html">Заявка</a></div>
+ </div>
+</footer>
+
+<script src="assets/js/races-data.js"></script>
+<script src="script.js?v=8"></script>
+</body>
+</html>

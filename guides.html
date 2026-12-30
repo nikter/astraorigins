@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гайды — алтари, маяки и крафты — ASTRA ORIGINS</title>
+<meta name="description" content="Гайды ASTRA ORIGINS по алтарям, маякам и кастомным крафтам: Эхо-маяк Кроточеловека, Алтарь магов (12 заклинаний и Терновое кольцо), Кровавый алтарь Вампира (6 даров), Космический маячок Инопланетянина и рецепты верстака.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body class="page-guides">
+<canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-aurora" aria-hidden="true"></div>
+
+<header class="header">
+ <div class="container nav">
+  <a class="brand" href="index.html">
+   <img src="assets/logo.png" alt="Логотип ASTRA ORIGINS"><span><div class="brand-name">ASTRA ORIGINS</div><div class="brand-sub">Второй сезон</div></span>
+  </a>
+  <nav class="nav-links">
+   <a href="index.html">Главная</a>
+   <a href="races.html">Расы</a>
+   <a class="active" href="guides.html">Гайды</a>
+   <a href="quiz.html">Тест</a>
+   <a href="social.html">Сообщества</a>
+   <a href="join.html">Как попасть</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="perf-btn" id="perfToggle" type="button" aria-pressed="false" aria-label="Убрать эффекты фона" title="Убрать эффекты фона">✨</button>
+   <a class="btn nav-cta" href="https://t.me/astraorigin_bot" target="_blank" rel="noopener">ЗАЯВКА ↗</a>
+   <button class="menu-btn" type="button" aria-label="Открыть меню">☰</button>
+  </div>
+ </div>
+</header>
+
+<main class="gd-main" id="guidesApp">
+<section class="rc-hero gd-hero">
+ <div class="container rc-hero-inner reveal">
+  <div class="rc-hero-copy">
+   <div class="eyebrow">ПОСТРОЙКИ И РЕЦЕПТЫ · 5 РАЗДЕЛОВ</div>
+   <h1>ГАЙДЫ <span class="gradient">И КРАФТЫ</span></h1>
+   <p>Как собрать и использовать все алтари и маяки сервера, плюс точные кастомные крафты второго сезона — прямо из сборки. Нажми на любой скриншот, чтобы открыть крупнее.</p>
+   <div class="rc-hero-actions">
+    <a class="btn" href="races.html"><span aria-hidden="true">◈</span> ВЫБРАТЬ РАСУ</a>
+    <a class="btn btn-outline" href="#crafts"><span aria-hidden="true">⚒</span> КАСТОМНЫЕ КРАФТЫ</a>
+   </div>
+  </div>
+  <div class="rc-hero-stats">
+   <div class="rc-stat"><b>5</b><span>разделов</span></div>
+   <div class="rc-stat"><b>11</b><span>скриншотов</span></div>
+   <div class="rc-stat"><b>6+</b><span>рас</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="gd-section">
+ <div class="container">
+  <nav class="gd-jump reveal" aria-label="Навигация по гайдам">
+   <a class="gd-jump-item" href="#mole" style="--g1:#f2b53a;--g2:#d0702e;--g1-rgb:242,181,58;--g2-rgb:208,112,46">
+    <span class="gd-jump-ico" aria-hidden="true">⛏</span>
+    <span class="gd-jump-txt"><b>Кроточеловек</b><i>Эхо-маяк</i></span>
+    <span class="gd-jump-arrow" aria-hidden="true">↓</span>
+   </a>
+   <a class="gd-jump-item" href="#mage" style="--g1:#a86bff;--g2:#8fd8ff;--g1-rgb:168,107,255;--g2-rgb:143,216,255">
+    <span class="gd-jump-ico" aria-hidden="true">✧</span>
+    <span class="gd-jump-txt"><b>Маги и Фризолид</b><i>Алтарь магов</i></span>
+    <span class="gd-jump-arrow" aria-hidden="true">↓</span>
+   </a>
+   <a class="gd-jump-item" href="#vampire" style="--g1:#ff2a48;--g2:#9b2460;--g1-rgb:255,42,72;--g2-rgb:155,36,96">
+    <span class="gd-jump-ico" aria-hidden="true">🦇</span>
+    <span class="gd-jump-txt"><b>Вампир</b><i>Кровавый алтарь</i></span>
+    <span class="gd-jump-arrow" aria-hidden="true">↓</span>
+   </a>
+   <a class="gd-jump-item" href="#alien" style="--g1:#7dffb0;--g2:#38c8a0;--g1-rgb:125,255,176;--g2-rgb:56,200,160">
+    <span class="gd-jump-ico" aria-hidden="true">◎</span>
+    <span class="gd-jump-txt"><b>Инопланетянин</b><i>Космический маячок</i></span>
+    <span class="gd-jump-arrow" aria-hidden="true">↓</span>
+   </a>
+   <a class="gd-jump-item" href="#crafts" style="--g1:#b45cff;--g2:#7a3cff;--g1-rgb:180,92,255;--g2-rgb:122,60,255">
+    <span class="gd-jump-ico" aria-hidden="true">⚒</span>
+    <span class="gd-jump-txt"><b>Крафты</b><i>Верстак и рецепты</i></span>
+    <span class="gd-jump-arrow" aria-hidden="true">↓</span>
+   </a>
+  </nav>
+
+  <article class="gd-card is-single reveal" id="mole" style="--g1:#f2b53a;--g2:#d0702e;--g1-rgb:242,181,58;--g2-rgb:208,112,46">
+   <header class="gd-card-head">
+    <div class="gd-title-row">
+     <span class="gd-num" aria-hidden="true">01</span>
+     <div class="gd-title-txt">
+      <div class="gd-kicker">МАЯК · КРОТОЧЕЛОВЕК</div>
+      <h2>Эхо-маяк Кроточеловека</h2>
+     </div>
+    </div>
+    <div class="gd-races" aria-label="Раса">
+     <a class="gd-race" href="races.html#mole"><span aria-hidden="true">⛏</span> Кроточеловек <i aria-hidden="true">→</i></a>
+    </div>
+   </header>
+
+   <div class="gd-info-row">
+    <div class="gd-effect">
+     <span class="gd-effect-ico" aria-hidden="true">◈</span>
+     <div>
+      <b>Что даёт маяк</b>
+      <p>Полностью снимает слепоту владельца в радиусе 40 блоков вокруг постройки.</p>
+     </div>
+    </div>
+    <p class="gd-text">У Кроточеловека отключено обычное зрение — мир видно только от шагов, голоса, копания и Топота. Эхо-маяк позволяет нормально жить на базе: видеть сундуки, верстаки и друзей, пока маяк заряжен осколками аметиста.</p>
+   </div>
+
+   <div class="gd-two-col">
+    <div class="gd-box">
+     <div class="gd-subhead">Как построить (колонна 1×3 снизу вверх)</div>
+     <ol class="gd-steps">
+      <li><b>Низ:</b> любой <b>Медный блок</b> (обычный, потемневший, окисленный или вощёный).</li>
+      <li><b>Середина:</b> <b>Нотный блок</b>.</li>
+      <li><b>Верх:</b> <b>Скалк-сенсор</b> или <b>Калиброванный скалк-сенсор</b> (работают оба варианта — на скриншотах ниже).</li>
+     </ol>
+    </div>
+    <div class="gd-box">
+     <div class="gd-subhead">Как использовать</div>
+     <ol class="gd-steps">
+      <li>Поставь колонну — маяк автоматически привяжется к тебе. Можно иметь <b>только 1 маяк</b> (чтобы перенести, сломай старый).</li>
+      <li>Нажми <b>ПКМ осколком аметиста</b> по маяку — каждый осколок добавляет <b>+20 мин</b> работы (максимум <b>4 часа / 240 мин</b>).</li>
+      <li>Работает только для владельца в радиусе <b>40 блоков</b>. <b>ПКМ пустой рукой</b> или в приседе показывает остаток заряда.</li>
+     </ol>
+    </div>
+   </div>
+
+   <div class="gd-gallery is-pair">
+    <a class="gd-shot" href="assets/guides/mole-altar.jpg" data-gd-shot data-caption="Эхо-маяк Кроточеловека: обычный скалк-сенсор">
+     <img src="assets/guides/mole-altar.jpg" alt="Эхо-маяк Кроточеловека в Minecraft с обычным скалк-сенсором" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+     <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     <span class="gd-shot-cap">Обычный скалк-сенсор</span>
+    </a>
+    <a class="gd-shot" href="assets/guides/mole-altar-crystal.jpg" data-gd-shot data-caption="Эхо-маяк Кроточеловека: калиброванный скалк-сенсор">
+     <img src="assets/guides/mole-altar-crystal.jpg" alt="Эхо-маяк Кроточеловека в Minecraft с калиброванным скалк-сенсором" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+     <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     <span class="gd-shot-cap">Калиброванный скалк-сенсор</span>
+    </a>
+   </div>
+  </article>
+
+  <article class="gd-card reveal" id="mage" style="--g1:#a86bff;--g2:#8fd8ff;--g1-rgb:168,107,255;--g2-rgb:143,216,255">
+   <header class="gd-card-head">
+    <div class="gd-title-row">
+     <span class="gd-num" aria-hidden="true">02</span>
+     <div class="gd-title-txt">
+      <div class="gd-kicker">АЛТАРЬ · ВОЛШЕБНИК И ФРИЗОЛИД</div>
+      <h2>Алтарь магов</h2>
+     </div>
+    </div>
+    <div class="gd-races" aria-label="Расы">
+     <a class="gd-race" href="races.html#wizard"><span aria-hidden="true">✧</span> Волшебник <i aria-hidden="true">→</i></a>
+     <a class="gd-race" href="races.html#freeze"><span aria-hidden="true">❄</span> Фризолид <i aria-hidden="true">→</i></a>
+    </div>
+   </header>
+
+   <div class="gd-info-row">
+    <div class="gd-effect">
+     <span class="gd-effect-ico" aria-hidden="true">◈</span>
+     <div>
+      <b>Что даёт алтарь</b>
+      <p>Волшебник крафтит книги заклинаний и заряжает жезл; Фризолид куёт Терновое кольцо.</p>
+     </div>
+    </div>
+    <p class="gd-text">Общий алтарь для двух рас: при правильной сборке вокруг золотого блока запускается анимация пробуждения. Рецепт самого Волшебного жезла смотри в разделе <a href="#crafts" style="color:var(--g1);text-decoration:underline">«Кастомные крафты»</a> ниже.</p>
+   </div>
+
+   <div class="gd-two-col">
+    <div class="gd-box">
+     <div class="gd-subhead">Как построить (площадка 5×5 вокруг золота)</div>
+     <ol class="gd-steps">
+      <li><b>Пол (Y−1):</b> квадрат 5×5 из каменных кирпичей. По <b>4 диагоналям</b> прямо вокруг центра (±1, ±1) обязательно положи <b>4 блока аметиста</b>.</li>
+      <li><b>Центр (Y):</b> поставь <b>Золотой блок</b> (по сторонам от него можно поставить ступеньки).</li>
+      <li><b>4 угла (±2, ±2):</b> столбы высотой <b>1 или 2 блока</b> из камня (каменные, замшелые, потрескавшиеся, резные, глубинно-сланцевые кирпичи, булыжник или полированный андезит).</li>
+      <li><b>Верхушки столбов:</b> на каждый столб поставь <b>Блок аметиста</b>, а сверху — <b>Аметистовый кластер</b> или <b>Большой аметистовый бутон</b>.</li>
+     </ol>
+    </div>
+    <div class="gd-box">
+     <div class="gd-subhead">Как использовать</div>
+     <ol class="gd-steps">
+      <li><b>Волшебник:</b> возьми <b>Волшебный жезл</b> в руку и нажми <b>ПКМ по золотому блоку</b> — откроется меню (6 ячеек слева, кристалл по центру, результат справа).</li>
+      <li><b>Крафт книги:</b> положи слева ингредиенты + обычную книгу → забери книгу заклинания справа.</li>
+      <li><b>Зарядка жезла:</b> положи слева <b>жезл + от 1 до 5 разных книг</b> → забери заряженный жезл. Каст — <b>ПКМ</b> (тратит осколки аметиста), смена — <b>Shift + ЛКМ</b> или <b>H</b>.</li>
+      <li><b>Фризолид:</b> <b>ПКМ по золотому блоку</b> (жезл не нужен). Крафтится только <b>Терновое кольцо</b>: 3 железных самородка + 1 сладкие ягоды + 1 Звезда Незера. Левая рука (−4 сердца, не снимается до применения), открывает ульту «Ледяная могила» (<b>H</b>, КД 10 мин), после чего рассыпается.</li>
+     </ol>
+    </div>
+   </div>
+
+   <details class="gd-details">
+    <summary><span>Все 12 рецептов книг заклинаний Волшебника</span><span class="gd-pill">нажми, чтобы раскрыть</span></summary>
+    <div class="gd-spell-grid">
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Волшебный снаряд</b><span class="gd-pill">1 ам. · КД 1 с</span></div>
+      <p>1 стрела + 1 книга</p>
+      <i>Сгусток маны, бьёт (3 урона) и отбрасывает цель.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Свет</b><span class="gd-pill">1 ам. · КД 5 с</span></div>
+      <p>1 факел + 1 светящиеся ягоды + 1 книга</p>
+      <i>Ставит невидимый источник света на 1 минуту.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Защитное заклятье</b><span class="gd-pill">3 ам. · КД 60 с</span></div>
+      <p>1 щит + 1 книга</p>
+      <i>Даёт Сопротивление на 30 с себе или союзнику по взгляду.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Пелена</b><span class="gd-pill">3 ам. · КД 60 с</span></div>
+      <p>1 зелье невидимости + 3 любая шерсть + 1 книга</p>
+      <i>Скрывает тело и снаряжение на 30 с.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Самая быстрая рука на западе</b><span class="gd-pill">3 ам. · КД 30 с</span></div>
+      <p>Книга «Эффективность V» + 1 алмаз + 1 книга</p>
+      <i>Даёт Спешку на 30 с.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Волшебная волна</b><span class="gd-pill">3 ам. · КД 15 с</span></div>
+      <p>3 заряда ветра + книга «Отбрасывание» или «Откидывание» + 1 книга</p>
+      <i>Резкий толчок маны, отбрасывает всех вокруг.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Спектральный мост</b><span class="gd-pill">3 ам. · КД 10 с</span></div>
+      <p>1 мембрана фантома + 1 блок аметиста + 1 книга</p>
+      <i>Призрачный мост на 12 блоков, видимый и твёрдый только для мага.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Проклятье</b><span class="gd-pill">5 ам. · КД 30 с</span></div>
+      <p>1 гнилая плоть + 1 маринованный паучий глаз + 1 книга</p>
+      <i>Травит и ослабляет цель на 10 с.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Взрывной снаряд</b><span class="gd-pill">5 ам. · КД 30 с</span></div>
+      <p>1 динамит + 1 активная сера* + 1 книга</p>
+      <i>Взрыв при ударе (6 урона), блоки не ломает. *Подойдёт также магма, огн. шар, грибосвет или лягуш. свет.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Дождь из стрел</b><span class="gd-pill">5 ам. · КД 30 с</span></div>
+      <p>1 стрела + книга «Бесконечность» + 1 кристалл Энда + 1 книга</p>
+      <i>Открывает разлом над целью и обрушивает ливень стрел.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Приманка</b><span class="gd-pill">5 ам. · КД 45 с</span></div>
+      <p>1 золотая морковь + 3 снопа сена + 1 огненный стержень + 1 книга</p>
+      <i>Ставит двойника, который отвлекает врагов и мобов.</i>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Магический луч</b><span class="gd-pill">3+3 ам. · КД 120 с</span></div>
+      <p>1 Звезда Незера + 1 книга</p>
+      <i>Прожигающий луч по взгляду (3 ам. старт + 3 ам. за удержание).</i>
+     </div>
+    </div>
+   </details>
+
+   <div class="gd-gallery is-pair">
+    <a class="gd-shot" href="assets/guides/mage-altar-1.jpg" data-gd-shot data-caption="Алтарь магов: вид спереди">
+     <img src="assets/guides/mage-altar-1.jpg" alt="Алтарь магов в Minecraft, вид спереди: постройка с аметистовыми шпилями на каменном основании" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+     <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     <span class="gd-shot-cap">Вид спереди: аметистовые шпили</span>
+    </a>
+    <a class="gd-shot" href="assets/guides/mage-altar-2.jpg" data-gd-shot data-caption="Алтарь магов: вид сверху">
+     <img src="assets/guides/mage-altar-2.jpg" alt="Алтарь магов в Minecraft, вид сверху: симметричная композиция из аметистовых шпилей" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+     <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     <span class="gd-shot-cap">Вид сверху: аметистовые шпили</span>
+    </a>
+   </div>
+  </article>
+
+  <article class="gd-card reveal" id="vampire" style="--g1:#ff2a48;--g2:#9b2460;--g1-rgb:255,42,72;--g2-rgb:155,36,96">
+   <header class="gd-card-head">
+    <div class="gd-title-row">
+     <span class="gd-num" aria-hidden="true">03</span>
+     <div class="gd-title-txt">
+      <div class="gd-kicker">АЛТАРЬ · ВАМПИР</div>
+      <h2>Кровавый алтарь Вампира</h2>
+     </div>
+    </div>
+    <div class="gd-races" aria-label="Раса">
+     <a class="gd-race" href="races.html#vampire"><span aria-hidden="true">🦇</span> Вампир <i aria-hidden="true">→</i></a>
+    </div>
+   </header>
+
+   <div class="gd-info-row">
+    <div class="gd-effect">
+     <span class="gd-effect-ico" aria-hidden="true">◈</span>
+     <div>
+      <b>Что даёт алтарь</b>
+      <p>Открывает второй навык — 1 из 6 кровавых даров (его можно сменить повторным ритуалом).</p>
+     </div>
+    </div>
+    <p class="gd-text">Алтарь работает в любую сторону (по оси X или Z). Держи постройку подальше от солнца и обычных факелов — факелы душ для вампира безопасны.</p>
+   </div>
+
+   <div class="gd-two-col">
+    <div class="gd-box">
+     <div class="gd-subhead">Как построить (платформа 3×3 + 2 котла)</div>
+     <ol class="gd-steps">
+      <li><b>Центр:</b> поставь <b>Редстоун-блок</b>.</li>
+      <li><b>Вокруг него (3×3):</b> любые блоки, ступеньки или плиты из <b>глубинного сланца</b> (направление ступенек не важно).</li>
+      <li><b>2 котла</b> напротив друг друга (в 2 блоках от центра): ставь либо на подставки из глубинного сланца (+1 по высоте, как на скрине), либо на одном уровне с платформой.</li>
+     </ol>
+    </div>
+    <div class="gd-box">
+     <div class="gd-subhead">Как собрать кровь и провести ритуал</div>
+     <ol class="gd-steps">
+      <li>Возьми <b>пустую стеклянную бутылочку</b> в основную или левую руку и кусай мобов или игроков (<b>G</b>) — кровь нальётся в бутылку (до <b>6 ед.</b> в одной).</li>
+      <li>Кликай <b>ПКМ бутылочкой с кровью</b> по обоим котлам, пока в каждом не будет <b>12 ед.</b> (всего <b>24 ед.</b> = 4 полные бутылки).</li>
+      <li>Встань на <b>редстоун-блок</b> и <b>зажми Shift</b> — через 4 секунды откроется выбор одного из 6 кровавых даров.</li>
+     </ol>
+    </div>
+   </div>
+
+   <details class="gd-details">
+    <summary><span>Все 6 кровавых даров Вампира</span><span class="gd-pill">нажми, чтобы раскрыть</span></summary>
+    <div class="gd-spell-grid">
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Летучая мышь</b><span class="gd-pill">КД 4 с</span></div>
+      <p>Превращение в летучую мышь со свободным полётом. Днём без плотной крыши не работает, быстро тратит кровь.</p>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Сглаз</b><span class="gd-pill">КД 60 с</span></div>
+      <p>Ослепляет врагов роем летучих мышей (5 с), даёт невидимость на 15 с и сбрасывает агро.</p>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Режим охоты</b><span class="gd-pill">КД 60 с</span></div>
+      <p>Даёт Скорость III и Силу II на 10 с с багровым следом охотника.</p>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Шестое чувство</b><span class="gd-pill">КД 30 с</span></div>
+      <p>Сонар на 10 с (40 бл.): подсвечивает игроков, мобов, нежить для гипноза и мирных сквозь стены.</p>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Солнцевосприимчивость</b><span class="gd-pill">КД 60 с</span></div>
+      <p>Окутывает теневым щитом и на 30 с защищает от ожогов солнечного света.</p>
+     </div>
+     <div class="gd-spell">
+      <div class="gd-spell-top"><b>Гипноз</b><span class="gd-pill">КД 20 с</span></div>
+      <p>Подчиняет скелета или зомби (до 3 слуг): идут за тобой, не горят днём и атакуют врагов.</p>
+     </div>
+    </div>
+   </details>
+
+   <div class="gd-gallery is-pair">
+    <a class="gd-shot" href="assets/guides/vampire-altar-1.jpg" data-gd-shot data-caption="Алтарь Вампира: вид спереди">
+     <img src="assets/guides/vampire-altar-1.jpg" alt="Алтарь Вампира в Minecraft, вид спереди: тёмный каменный алтарь с красным блоком в центре" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+     <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     <span class="gd-shot-cap">Вид спереди: котлы и редстоун</span>
+    </a>
+    <a class="gd-shot" href="assets/guides/vampire-altar-2.jpg" data-gd-shot data-caption="Алтарь Вампира: вид сверху">
+     <img src="assets/guides/vampire-altar-2.jpg" alt="Алтарь Вампира в Minecraft, вид сверху: симметричная постройка с красным блоком в центре" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+     <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     <span class="gd-shot-cap">Вид сверху: планировка алтаря</span>
+    </a>
+   </div>
+  </article>
+
+  <article class="gd-card reveal" id="alien" style="--g1:#7dffb0;--g2:#38c8a0;--g1-rgb:125,255,176;--g2-rgb:56,200,160">
+   <header class="gd-card-head">
+    <div class="gd-title-row">
+     <span class="gd-num" aria-hidden="true">04</span>
+     <div class="gd-title-txt">
+      <div class="gd-kicker">МАЯЧОК · ИНОПЛАНЕТЯНИН</div>
+      <h2>Космический маячок Инопланетянина</h2>
+     </div>
+    </div>
+    <div class="gd-races" aria-label="Раса">
+     <a class="gd-race" href="races.html#alien"><span aria-hidden="true">◎</span> Инопланетянин <i aria-hidden="true">→</i></a>
+    </div>
+   </header>
+
+   <div class="gd-single">
+    <div class="gd-info">
+     <div class="gd-effect">
+      <span class="gd-effect-ico" aria-hidden="true">◈</span>
+      <div>
+       <b>Для кого маячок</b>
+       <p>Личная сеть телепортации (до 6 маячков) с зелёным лучом из космоса.</p>
+      </div>
+     </div>
+     <div class="gd-box">
+      <div class="gd-subhead">Как построить (строго под открытым небом)</div>
+      <ol class="gd-steps">
+       <li><b>Низ:</b> <b>Железный блок</b>.</li>
+       <li><b>Середина:</b> <b>Блок аметиста</b>.</li>
+       <li><b>Верх:</b> <b>Громоотвод</b> (обычный, окисленный или вощёный). В Незере и под крышей не работает.</li>
+      </ol>
+     </div>
+     <div class="gd-box">
+      <div class="gd-subhead">Как телепортироваться</div>
+      <ol class="gd-steps">
+       <li>После постройки маячок <b>калибруется 60 секунд</b> — в чат придёт сообщение о готовности.</li>
+       <li>Подойди к любому своему маячку (до 6 бл.) и нажми <b>ПКМ по маячку</b> или <b>H</b> («Поддержка с неба»).</li>
+       <li><b>ЛКМ</b> по целевому маячку вызывает корабль (<b>Shift + ЛКМ</b> отключает маячок). КД — <b>90 сек.</b></li>
+       <li>Через <b>10 сек.</b> (можно двигаться) на <b>30 сек.</b> появится зелёный луч: встань в него — подъём (~13 с) и спуск у цели (~13 с).</li>
+      </ol>
+     </div>
+     <div class="gd-tip"><span aria-hidden="true">⚠</span> Осторожно: если к лучу подойдёт чужой игрок или моб (в 2,6 бл.), луч оборвётся и ты упадёшь с высоты!</div>
+    </div>
+    <div class="gd-gallery is-one">
+     <a class="gd-shot" href="assets/guides/alien-portal-1.jpg" data-gd-shot data-caption="Космический маячок Инопланетянина (справа: железо → аметист → громоотвод)">
+      <img src="assets/guides/alien-portal-1.jpg" alt="Космический маячок Инопланетянина в Minecraft справа: железный блок, блок аметиста и громоотвод" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+      <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+      <span class="gd-shot-cap">Космический маячок (справа: железо → аметист → громоотвод)</span>
+     </a>
+    </div>
+   </div>
+  </article>
+
+  <article class="gd-card reveal" id="crafts" style="--g1:#b45cff;--g2:#7a3cff;--g1-rgb:180,92,255;--g2-rgb:122,60,255">
+   <header class="gd-card-head">
+    <div class="gd-title-row">
+     <span class="gd-num" aria-hidden="true">05</span>
+     <div class="gd-title-txt">
+      <div class="gd-kicker">РЕЦЕПТЫ ВЕРСТАКА · СЕРВЕР</div>
+      <h2>Кастомные крафты</h2>
+     </div>
+    </div>
+    <div class="gd-races" aria-label="Расы">
+     <a class="gd-race" href="races.html#wizard"><span aria-hidden="true">✧</span> Волшебник <i aria-hidden="true">→</i></a>
+     <a class="gd-race" href="races.html#giant"><span aria-hidden="true">🪨</span> Гигант <i aria-hidden="true">→</i></a>
+    </div>
+   </header>
+
+   <div class="gd-crafts">
+
+    <div class="gd-craft-card">
+     <div class="gd-craft-head">
+      <b>Волшебный жезл</b>
+      <span class="gd-pill">Волшебник</span>
+     </div>
+     <a class="gd-craft-shot" href="assets/craft-wand.png" data-gd-shot data-pixelated="1" data-caption="Крафт Волшебного жезла">
+      <img src="assets/craft-wand.png" alt="Рецепт Волшебного жезла в верстаке Minecraft" width="243" height="136" loading="lazy" decoding="async" draggable="false">
+      <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     </a>
+     <div class="gd-craft-ing"><b>Рецепт:</b> 2 железных слитка + 1 осколок аметиста + 1 палка + 1 золотой самородок.</div>
+     <p class="gd-craft-note">Сразу содержит <b>«Волшебный снаряд»</b>. Остальные заклинания (до 5 шт. в один жезл) вплетаются на <a href="#mage" style="color:var(--g1);text-decoration:underline">Алтаре магов</a>.</p>
+    </div>
+
+    <div class="gd-craft-card">
+     <div class="gd-craft-head">
+      <b>Невидимый блок света</b>
+      <span class="gd-pill">Для всех</span>
+     </div>
+     <a class="gd-craft-shot" href="assets/craft-light.png" data-gd-shot data-pixelated="1" data-caption="Крафт невидимого блока света (Light)">
+      <img src="assets/craft-light.png" alt="Рецепт невидимого блока света в верстаке Minecraft" width="243" height="136" loading="lazy" decoding="async" draggable="false">
+      <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     </a>
+     <div class="gd-craft-ing"><b>Рецепт:</b> 8 жёлтого стекла по кругу + 1 фонарь в центре → Блок света (15).</div>
+     <p class="gd-craft-note">Освещает постройки без видимых факелов. <b>ПКМ по блоку света</b> (держа блок света в руке) меняет уровень яркости.</p>
+    </div>
+
+    <div class="gd-craft-card">
+     <div class="gd-craft-head">
+      <b>Броня Гиганта XXL</b>
+      <span class="gd-pill">Гигант</span>
+     </div>
+     <a class="gd-craft-shot" href="assets/craft-giant.png" data-gd-shot data-pixelated="1" data-caption="Перековка брони под размер Гиганта">
+      <img src="assets/craft-giant.png" alt="Рецепт перековки брони Гиганта в верстаке Minecraft" width="243" height="136" loading="lazy" decoding="async" draggable="false">
+      <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     </a>
+     <div class="gd-craft-ing"><b>Рецепт:</b> любая обычная броня в центре + 8 единиц её материала по кругу.</div>
+     <p class="gd-craft-note">Подойдёт кожа, железо (для кольчуги — цепи/самородки/слитки), медь, золото, алмазы, незерит или черепашьи щитки. <b>Сохраняет все чары, отделку, цвет и прочность.</b> При улучшении в незерит на столе кузнеца нужно перековать снова.<br><b>Кровать Гиганта:</b> поставь вплотную минимум <b>4 целые кровати</b> (8 смежных блоков).</p>
+    </div>
+
+    <div class="gd-craft-card">
+     <div class="gd-craft-head">
+      <b>Мольберт и Ведро краски</b>
+      <span class="gd-pill">mc_paint · для всех</span>
+     </div>
+     <a class="gd-craft-shot" href="assets/craft-easel.png" data-gd-shot data-pixelated="1" data-caption="Крафт Мольберта (mc_paint)">
+      <img src="assets/craft-easel.png" alt="Рецепт Мольберта в верстаке Minecraft" width="245" height="138" loading="lazy" decoding="async" draggable="false">
+      <span class="gd-shot-zoom" aria-hidden="true">⤢</span>
+     </a>
+     <div class="gd-craft-ing"><b>Мольберт:</b> 5 палок + 1 рамка + 1 деревянная плита.</div>
+     <div class="gd-shapeless">
+      <span>1 Ведро</span><i>+</i><span>3 любых красителя</span><i>→</i><span>Ведро краски (бесформенный)</span>
+     </div>
+     <p class="gd-craft-note">Позволяет рисовать прямо в игре и вешать картины на базе.</p>
+    </div>
+   </div>
+  </article>
+
+  <p class="gd-note">Все конструкции, радиусы, перезарядки и рецепты сверены с текущей сборкой сервера (ServerOrigins и датапак mc_paint). Скриншоты сделаны в игре.</p>
+ </div>
+</section>
+
+<section class="rc-cta-section gd-cta-section">
+ <div class="container">
+  <div class="rc-cta reveal">
+   <div>
+    <div class="eyebrow">С ЧЕГО НАЧАТЬ?</div>
+    <h2>Подбери расу под себя.</h2>
+    <p>Пройди тест из 10 вопросов или посмотри каталог всех 22 рас со способностями и сравнением.</p>
+   </div>
+   <div class="rc-cta-btns">
+    <a class="btn" href="quiz.html">ПРОЙТИ ТЕСТ</a>
+    <a class="btn btn-outline" href="races.html">КАТАЛОГ РАС</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="container footer-inner">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Логотип ASTRA ORIGINS"><span><div class="brand-name">ASTRA ORIGINS</div><div class="brand-sub">Второй сезон</div></span></a>
+  <p>© ASTRA ORIGINS · MINECRAFT 26.2</p>
+  <div class="footer-links"><a href="races.html">Расы</a><a href="quiz.html">Тест</a><a href="social.html">Сообщества</a><a href="join.html">Заявка</a></div>
+ </div>
+</footer>
+
+<div class="gd-lightbox" id="gdLightbox" hidden>
+ <div class="gd-lb-backdrop" aria-hidden="true"></div>
+ <div class="gd-lb-dialog" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+  <button class="gd-lb-btn gd-lb-close" id="gdLbClose" type="button" aria-label="Закрыть просмотр">✕</button>
+  <button class="gd-lb-btn gd-lb-nav gd-lb-prev" id="gdLbPrev" type="button" aria-label="Предыдущий скриншот">‹</button>
+  <figure class="gd-lb-figure">
+   <img class="gd-lb-img" id="gdLbImg" alt="" width="1280" height="720" draggable="false">
+   <figcaption class="gd-lb-cap"><span id="gdLbCap"></span><i id="gdLbCount">01 / 07</i></figcaption>
+  </figure>
+  <button class="gd-lb-btn gd-lb-nav gd-lb-next" id="gdLbNext" type="button" aria-label="Следующий скриншот">›</button>
+ </div>
+</div>
+
+<script src="script.js?v=8"></script>
+</body>
+</html>
