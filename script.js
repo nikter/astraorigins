@@ -415,9 +415,17 @@
     a.style.setProperty('--g1', r.theme[0]); a.style.setProperty('--g2', r.theme[1]);
     a.style.setProperty('--g1-rgb', rgbStr(parseColor(r.theme[0]))); a.style.setProperty('--g2-rgb', rgbStr(parseColor(r.theme[1])));
     var th = el('span', 'gd-mini-thumb');
-    var img = doc.createElement('img');
-    img.src = g.thumb; img.alt = ''; img.width = 1280; img.height = 720; img.loading = 'lazy'; img.decoding = 'async';
-    th.appendChild(img);
+    if (g.thumb) {
+      var img = doc.createElement('img');
+      img.src = g.thumb; img.alt = ''; img.width = 1280; img.height = 720; img.loading = 'lazy'; img.decoding = 'async';
+      th.appendChild(img);
+    } else {
+      th.classList.add('is-icon');
+      var ico = el('span', 'gd-mini-ico');
+      ico.setAttribute('aria-hidden', 'true');
+      ico.textContent = g.icon || (r && r.icon) || '◈';
+      th.appendChild(ico);
+    }
     var tx = el('span', 'gd-mini-txt');
     var kick = el('span', 'gd-mini-kicker'); kick.textContent = 'ГАЙД · ' + String(g.kind || 'Алтарь').toUpperCase();
     var title = el('b', 'gd-mini-title'); title.textContent = g.title;
