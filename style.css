@@ -1968,7 +1968,7 @@ section { padding: 88px 0; }
 .gd-hero .rc-hero-copy { max-width: 730px; }
 .gd-section { padding: 12px 0 24px; }
 
-.gd-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+.gd-jump { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
 .gd-jump-item {
   position: relative;
   overflow: hidden;
